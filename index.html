@@ -15,7 +15,7 @@ title: "duanyu 的笔记"
   {% for section in sections %}
     <section id="{{ section }}" class="entries">
       <h2>{% if section == 'research' %}科研笔记{% else %}随笔{% endif %}</h2>
-      {% assign posts = site.categories[section] %}
+      {% assign posts = site.posts | where_exp: 'post', 'post.categories contains section' %}
       {% if posts.size > 0 %}
         <ul class="post-list">
           {% for post in posts %}
