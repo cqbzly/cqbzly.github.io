@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <meta name="theme-color" content="#f8f5ed">
   <title>{% if page.title and page.title != site.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
-  <header class="site-header">
-    <a class="signature" href="{{ '/' | relative_url }}">duanyu</a>
+  <header class="site-header shell">
+    <a class="signature" href="{{ '/' | relative_url }}" aria-label="duanyu · 首页">duanyu<span>.</span></a>
     <nav aria-label="主导航">
       <a href="{{ '/' | relative_url }}#research">科研笔记</a>
       <a href="{{ '/' | relative_url }}#essays">随笔</a>
@@ -18,9 +19,9 @@
     </nav>
   </header>
   <main id="main">{{ content }}</main>
-  <footer class="site-footer">
-    <a class="signature" href="{{ '/' | relative_url }}">duanyu</a>
-    <a href="https://duanyu.netlify.app/">旧博客 ↗</a>
+  <footer class="site-footer shell">
+    <a class="signature" href="{{ '/' | relative_url }}" aria-label="duanyu · 首页">duanyu<span>.</span></a>
+    <a href="{{ site.legacy_blog_url | escape }}">旧博客 <span aria-hidden="true">↗</span></a>
   </footer>
 </body>
 </html>
