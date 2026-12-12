@@ -1,0 +1,39 @@
+---
+layout: default
+title: "duanyu 的笔记"
+---
+<section class="cover" aria-labelledby="site-title">
+  <div class="cover-copy">
+    <h1 id="site-title">{{ site.title | escape }}</h1>
+    <p>{{ site.description | escape }}</p>
+    <a class="read-link" href="#research">往下读 <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<div class="contents">
+  {% assign sections = 'research,essays' | split: ',' %}
+  {% for section in sections %}
+    <section id="{{ section }}" class="entries">
+      <h2>{% if section == 'research' %}科研笔记{% else %}随笔{% endif %}</h2>
+      {% assign posts = site.categories[section] %}
+      {% if posts.size > 0 %}
+        <ul class="post-list">
+          {% for post in posts %}
+            <li>
+              <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+              {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty">这里还没有文章。</p>
+      {% endif %}
+    </section>
+  {% endfor %}
+  <section id="about" class="entries">
+    <h2>关于</h2>
+    <p>这里用来写随笔，也记录做科研时遇到的问题和思考。</p>
+    <p><a href="https://duanyu.netlify.app/">旧博客的竞赛题解与学习笔记 ↗</a></p>
+  </section>
+</div>

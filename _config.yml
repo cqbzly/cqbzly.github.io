@@ -1,0 +1,10 @@
+title: "duanyu 的笔记"
+description: "随笔与科研过程中的思考"
+lang: zh-CN
+timezone: Asia/Shanghai
+permalink: /notes/:year/:month/:day/:title/
+markdown: kramdown
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
