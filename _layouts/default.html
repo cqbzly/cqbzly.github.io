@@ -16,12 +16,16 @@
       <a href="{{ '/' | relative_url }}#research">科研笔记</a>
       <a href="{{ '/' | relative_url }}#essays">随笔</a>
       <a href="{{ '/' | relative_url }}#about">关于</a>
+      <a href="{{ site.github_profile_url | escape }}">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
   <main id="main">{{ content }}</main>
   <footer class="site-footer shell">
     <a class="signature" href="{{ '/' | relative_url }}" aria-label="duanyu · 首页">duanyu<span>.</span></a>
-    <a href="{{ site.legacy_blog_url | escape }}">旧博客 <span aria-hidden="true">↗</span></a>
+    <nav aria-label="站外链接">
+      <a href="{{ site.github_profile_url | escape }}">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="{{ site.legacy_blog_url | escape }}">旧博客 <span aria-hidden="true">↗</span></a>
+    </nav>
   </footer>
 </body>
 </html>
